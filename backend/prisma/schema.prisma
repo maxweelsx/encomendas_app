@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  AGUARDANDO_RETIRADA
+  EM_TRANSITO
+  ENTREGUE
+  DEVOLVIDO
+}
+
+
+model Fornecedor {
+  id          Int         @id @default(autoincrement())
+  nomeEmpresa String
+  cnpj        String      @unique
+  criadoEm    DateTime    @default(now())
+  encomendas  Encomenda[]
+}
+
+model Cliente {
+  id             Int         @id @default(autoincrement())
+  nome           String
+  cpf            String      @unique
+  dataNascimento DateTime
+  criadoEm       DateTime    @default(now())
+  encomendas     Encomenda[]
+}
+
+model Encomenda {
+  id              Int       @id @default(autoincrement())
+  codigoRastreio  String    @unique
+  remetente       String
+  endereco        String
+  status          Status    @default(AGUARDANDO_RETIRADA)
+  dataRecebimento DateTime  @default(now())
+  dataEntrega     DateTime?
+  observacoes     String?
+
+  clienteId       Int
+  cliente         Cliente    @relation(fields: [clienteId], references: [id])
+
+  fornecedorId    Int
+  fornecedor      Fornecedor @relation(fields: [fornecedorId], references: [id])
+}

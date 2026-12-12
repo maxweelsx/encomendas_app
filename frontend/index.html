@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlexFull — Encomendas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <h1>FlexFull</h1>
+    <span class="appbar-sub">Gestão de encomendas</span>
+  </header>
+
+  <nav class="abas" id="abas">
+    <button data-aba="encomendas" class="ativa">Encomendas</button>
+    <button data-aba="clientes">Clientes</button>
+    <button data-aba="fornecedores">Fornecedores</button>
+  </nav>
+
+  <main class="container-largo">
+    <div class="barra">
+      <input id="busca" type="search" aria-label="Buscar" />
+      <button class="btn btn-primario" id="btn-novo"></button>
+    </div>
+    <div id="tabela"></div>
+  </main>
+
+  <dialog id="dlg-form">
+    <form id="form" novalidate>
+      <div class="topo-form">
+        <h3 id="form-titulo"></h3>
+        <button type="button" class="fechar" id="form-fechar" aria-label="Fechar">×</button>
+      </div>
+      <div id="form-campos"></div>
+      <div id="form-erro" class="erro" hidden></div>
+      <div class="rodape-form">
+        <button type="button" class="btn btn-secundario" id="form-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primario" id="form-salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-excluir">
+    <h3 id="excluir-titulo"></h3>
+    <p id="excluir-texto"></p>
+    <div id="excluir-erro" class="erro" hidden></div>
+    <div class="rodape-form">
+      <button type="button" class="btn btn-secundario" id="excluir-cancelar">Cancelar</button>
+      <button type="button" class="btn btn-perigo" id="excluir-confirmar">Excluir</button>
+    </div>
+  </dialog>
+
+  <script src="js/formatadores.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

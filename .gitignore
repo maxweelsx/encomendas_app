@@ -1,0 +1,8 @@
+# Backend (Node.js)
+backend/node_modules/
+backend/.env
+backend/dist/
+
+# Geral
+.DS_Store
+*.log
